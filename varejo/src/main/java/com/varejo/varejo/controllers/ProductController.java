@@ -28,8 +28,16 @@ public class ProductController {
     }
 
     @PutMapping
-    public ResponseEntity editProduct(@RequestBody ProductRequestDTO requestDTO){
-        
+    public ResponseEntity updateProduct(@RequestBody ProductRequestDTO requestDTO){
+        this.productService.updateProduct(requestDTO);
+        return ResponseEntity.ok().build();
     }
+
+    @DeleteMapping("/{productName}")
+    public ResponseEntity deleteProductByName(@PathVariable(name = "productName") String productName){
+        this.productService.deleteProductByName(productName);
+        return ResponseEntity.ok().build();
+    }
+
 
 }

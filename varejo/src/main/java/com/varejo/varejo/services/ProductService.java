@@ -12,17 +12,46 @@ public class ProductService {
 
     public ProductService(ProductRepository productRepository){this.productRepository = productRepository;}
 
+        //Post
     public void addProduct(ProductRequestDTO productRequestDTO){
         Product product = new Product(productRequestDTO);
         productRepository.save(product);
     }
 
+        //Get
     public List<ProductResponseDTO> getProducts(){
         return productRepository.findAll()
                 .stream()
                 .map(product -> new ProductResponseDTO(product))
                 .toList();
     }
+
+        //Put
+    public void updateProduct(ProductRequestDTO productRequestDTO){
+        Product productUpdate = new Product(productRequestDTO);
+        productUpdate.setId(
+                this.productRepository.findAll()
+                        .stream()
+                        .filter(product -> product.getName().equalsIgnoreCase(productUpdate.getName()))
+                        .findFirst()
+                        .get()
+                        .getId()
+        );
+    this.productRepository.save(productUpdate);
+    }
+
+        //Delete
+    public void deleteProductByName(String productName){
+        Product productDelete = this.productRepository
+                                .findAll()
+                                .stream()
+                                .filter(product -> product.getName().equalsIgnoreCase(productName))
+                                .findFirst()
+                                .get();
+
+        this.productRepository.delete(productDelete);
+    }
+
 
 
 }
