@@ -1,0 +1,35 @@
+package com.varejo.varejo.controllers;
+
+import com.varejo.varejo.domain.product.*;
+import com.varejo.varejo.services.ProductService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController()
+@RequestMapping("/products")
+public class ProductController {
+
+    private final ProductService productService;
+
+    public ProductController (ProductService productService){this.productService = productService;}
+
+    @PostMapping
+    public ResponseEntity addProduct(@RequestBody ProductRequestDTO requestDTO){
+        this.productService.addProduct(requestDTO);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ProductResponseDTO>> getProducts(){
+        List<ProductResponseDTO> productList = this.productService.getProducts();
+        return ResponseEntity.ok(productList);
+    }
+
+    @PutMapping
+    public ResponseEntity editProduct(@RequestBody ProductRequestDTO requestDTO){
+        
+    }
+
+}
