@@ -2,6 +2,7 @@ package com.varejo.varejo.controllers;
 
 import com.varejo.varejo.domain.product.*;
 import com.varejo.varejo.services.ProductService;
+import org.apache.coyote.Response;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,6 +26,11 @@ public class ProductController {
     public ResponseEntity<List<ProductResponseDTO>> getProducts(){
         List<ProductResponseDTO> productList = this.productService.getProducts();
         return ResponseEntity.ok(productList);
+    }
+
+    @GetMapping("/{productName}")
+    public ResponseEntity<ProductResponseDTO> getProductByName(@PathVariable(name = "productName") String productName){
+        return ResponseEntity.ok(this.productService.getProductByName(productName));
     }
 
     @PutMapping

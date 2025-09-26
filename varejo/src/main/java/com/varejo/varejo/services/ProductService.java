@@ -25,6 +25,17 @@ public class ProductService {
                 .map(product -> new ProductResponseDTO(product))
                 .toList();
     }
+    public ProductResponseDTO getProductByName(String productName){
+        ProductResponseDTO productResponseDTO = new ProductResponseDTO(
+                this.productRepository.findAll()
+                    .stream()
+                    .filter(product -> product.getName().equalsIgnoreCase(productName))
+                    .findFirst()
+                    .get()
+        );
+        return productResponseDTO;
+    }
+
 
         //Put
     public void updateProduct(ProductRequestDTO productRequestDTO){
